@@ -1,55 +1,79 @@
-const analyzeBtn = document.querySelector(".analyze-btn");
-const textarea = document.querySelector("textarea");
-const result = document.querySelector(".result");
-const langButtons = document.querySelectorAll(".language-toggle button");
+/* =======================
+   GLOBAL STATE
+======================= */
+window.currentLang = "Python";
 
-let currentLang = "Python";
+/* =======================
+   CLICK HANDLER (DELEGATION)
+======================= */
+document.addEventListener("click", function (e) {
 
-/* Language toggle */
-langButtons.forEach(btn => {
-  btn.addEventListener("click", () => {
-    langButtons.forEach(b => b.classList.remove("active"));
+  /* =======================
+     LANGUAGE TOGGLE
+  ======================= */
+  if (e.target.closest(".language-toggle button")) {
+    e.preventDefault();
+
+    const btn = e.target.closest("button");
+    const buttons = document.querySelectorAll(".language-toggle button");
+    const editorHeader = document.querySelector(".editor-header");
+
+    buttons.forEach(b => b.classList.remove("active"));
     btn.classList.add("active");
-    currentLang = btn.innerText;
-  });
-});
 
-/* Analyze button */
-analyzeBtn.addEventListener("click", () => {
-  const code = textarea.value.trim();
+    const lang = btn.dataset.lang || btn.textContent.trim();
 
-  if (code === "") {
-    result.innerHTML = `
-      <div class="card error">
-        ❌ <strong>Error Detected</strong><br>
-        Language: ${currentLang}
-      </div>
+    window.currentLang = lang;
 
-      <div class="card">
-        💡 <strong>What went wrong?</strong>
-        <p>No code was provided. Please paste some code to analyze!</p>
-      </div>
+    if (editorHeader) {
+      editorHeader.textContent = lang === "C" ? "main.c" : "script.py";
+    }
 
-      <div class="card explanation">
-        📘 <strong>Explanation</strong>
-        <p>
-          You need to write or paste some code in the editor above before I can help you debug it.
-        </p>
-      </div>
-    `;
-    return;
+    console.log("Language switched to:", lang);
   }
 
-  /* Dummy success output (for now) */
-  result.innerHTML = `
-    <div class="card">
-      ✅ <strong>No Errors Found</strong><br>
-      Language: ${currentLang}
-    </div>
+  /* =======================
+     ANALYZE BUTTON
+  ======================= */
+  if (e.target.classList.contains("analyze-btn")) {
+    const textarea = document.querySelector("textarea");
+    const result = document.querySelector(".result");
+    const lang = window.currentLang;
 
-    <div class="card explanation">
-      🎉 Your code looks good! This is a frontend demo.  
-      Backend analysis can be added later.
-    </div>
-  `;
+    if (!textarea || textarea.value.trim() === "") {
+      result.innerHTML = `
+        <div class="card error">
+          ❌ <strong>Error Detected</strong><br>
+          Language: ${lang}
+        </div>
+        <div class="card">
+          💡 No code provided.
+        </div>
+      `;
+      return;
+    }
+
+    result.innerHTML = `
+      <div class="card">
+        ✅ <strong>No Errors Found</strong><br>
+        Language: ${lang}
+      </div>
+    `;
+  }
+
 });
+
+/* =======================
+   LOGIN & SIGNUP
+======================= */
+function login() {
+  alert("✅ Login button clicked");
+}
+
+function signup() {
+  alert("✅ Signup button clicked");
+}
+
+window.login = login;
+window.signup = signup;
+
