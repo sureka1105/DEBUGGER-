@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mini Code Mentor</title>
+  <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<header class="top-bar">
+  <h1>🎓 Mini Code Mentor</h1>
+  <p>Your friendly debugging assistant</p>
+</header>
+
+<main class="mentor-container">
+
+  <h2>Paste your code, let's find the bugs 🐛</h2>
+  <p class="subtitle">
+    I'll check your Python or C code for common errors and explain them in plain English.
+  </p>
+
+  <div class="language-toggle">
+    <button class="lang-btn active" onclick="setLang('Python')">Python</button>
+    <button class="lang-btn" onclick="setLang('C')">C</button>
+  </div>
+
+  <div class="editor">
+    <div class="editor-header" id="fileName">script.py</div>
+    <textarea id="codeInput" placeholder="# Paste your code here..."></textarea>
+  </div>
+
+  <button class="analyze-btn" onclick="analyzeCode()">Analyze My Code →</button>
+
+  <div class="result" id="resultBox" style="display:none;">
+    <div class="card error">
+      ❌ <strong>Error Detected</strong><br>
+      Language: <span id="langName">Python</span>
+    </div>
+
+    <div class="card">
+      💡 <strong>What went wrong?</strong>
+      <p>No code was provided. Please paste some code to analyze!</p>
+    </div>
+
+    <div class="card explanation">
+      📘 <strong>Explanation</strong>
+      <p>
+        You need to write or paste some code in the editor above before I can help you debug it.
+      </p>
+    </div>
+  </div>
+
+</main>
+
+<script src="script.js"></script>
+
+</body>
+</html>
