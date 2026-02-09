@@ -4,56 +4,62 @@
   <meta charset="UTF-8">
   <title>Mini Code Mentor</title>
   <link rel="stylesheet" href="style.css">
-
 </head>
-<body>
 
-<header class="top-bar">
-  <h1>🎓 Mini Code Mentor</h1>
-  <p>Your friendly debugging assistant</p>
-</header>
+<body class="index-page">
 
-<main class="mentor-container">
+  <!-- ===== TOP HEADER ===== -->
+  <header class="top-bar">
+    <div class="logo">🎓</div>
+    <h1>Mini Code Mentor</h1>
+    <p>Your friendly debugging assistant</p>
+  </header>
 
-  <h2>Paste your code, let's find the bugs 🐛</h2>
-  <p class="subtitle">
-    I'll check your Python or C code for common errors and explain them in plain English.
-  </p>
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="mentor-container">
 
-  <div class="language-toggle">
-    <button class="lang-btn active" onclick="setLang('Python')">Python</button>
-    <button class="lang-btn" onclick="setLang('C')">C</button>
-  </div>
+    <h2>Paste your code, let's find the bugs! 🐛</h2>
+    <p class="subtitle">
+      I'll check your Python or C code for common errors and explain them in plain English.
+    </p>
 
-  <div class="editor">
-    <div class="editor-header" id="fileName">script.py</div>
-    <textarea id="codeInput" placeholder="# Paste your code here..."></textarea>
-  </div>
-
-  <button class="analyze-btn" onclick="analyzeCode()">Analyze My Code →</button>
-
-  <div class="result" id="resultBox" style="display:none;">
-    <div class="card error">
-      ❌ <strong>Error Detected</strong><br>
-      Language: <span id="langName">Python</span>
+    <!-- Language Toggle -->
+    <div class="language-toggle">
+      <button class="active">🐍 Python</button>
+      <button>⚙️ C</button>
     </div>
 
-    <div class="card">
-      💡 <strong>What went wrong?</strong>
-      <p>No code was provided. Please paste some code to analyze!</p>
+    <!-- Code Editor -->
+    <div class="editor">
+      <div class="editor-header">
+        <span class="file-name">script.py</span>
+      </div>
+
+      <div class="editor-body">
+        <div class="line-numbers">
+          <div>1</div><div>2</div><div>3</div><div>4</div><div>5</div>
+          <div>6</div><div>7</div><div>8</div><div>9</div><div>10</div>
+        </div>
+
+        <textarea placeholder="# Paste your Python code here...
+print('Hello, World!')"></textarea>
+      </div>
     </div>
 
-    <div class="card explanation">
-      📘 <strong>Explanation</strong>
-      <p>
-        You need to write or paste some code in the editor above before I can help you debug it.
-      </p>
-    </div>
-  </div>
+    <!-- Analyze Button -->
+    <button class="analyze-btn">Analyze My Code →</button>
 
-</main>
+  </main>
+<script>
+  const buttons = document.querySelectorAll(".language-toggle button");
 
-<script src="script.js"></script>
+  buttons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      buttons.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    });
+  });
+</script>
 
 </body>
 </html>
